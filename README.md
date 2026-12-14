@@ -1,8 +1,10 @@
 # Website Security Monitoring
 
-**Security logging, log analysis, threat detection, and incident investigation** for a production
-web app I built and run: an online ordering site for a family-owned restaurant, hosted on
+**Security logging, log analysis, threat detection, and incident investigation** for a web app I
+built and deployed: an online ordering site for a family-owned restaurant, hosted on
 **Cloudflare Pages** with **Pages Functions** (serverless API) and a **D1** (SQLite) database.
+The site is live, but the restaurant isn't using it for real orders yet, so the incident below is a
+controlled exercise I ran on my own site.
 
 **At a glance**
 - Investigated a gap where brute-force sign-in attempts left **no logs**, ran a root cause analysis,
@@ -10,11 +12,11 @@ web app I built and run: an online ordering site for a family-owned restaurant, 
 - Built **security event logging** into the app and an owner-only **Security dashboard** for log review
 - Wrote a **log monitoring tool** (mini-SIEM) with detection rules for brute force, scanning,
   forged webhooks, and server errors
-- Verified every control with a **test, a screenshot, and an exported log**
-  ([evidence](evidence/README.md))
+- Backed up each test with a **screenshot and a labeled log export** ([evidence](evidence/README.md)).
+  The production log for IR-001 hasn't been exported yet
 
 This repo holds the **monitoring tools, security documentation, evidence, and incident reports**.
-The website's source code lives in a separate repository.
+The website's source code is in [e-103/business-website-creator](https://github.com/e-103/business-website-creator).
 
 > **Safe to be public:** this repo contains no API keys, passwords, account IDs, database IDs,
 > customer data, or real visitor IP addresses. Real logs are written to a git-ignored folder,

@@ -11,7 +11,7 @@ customer data appear anywhere.
 |---|---|---|---|---|---|
 | **TC-02** | Admin API refuses a request with no sign-in | Local | [tc02-unauthorized-401.png](../screenshots/tc02-unauthorized-401.png) | [tc02-unauthorized-401.md](logs/tc02-unauthorized-401.md) | ✅ 401 returned |
 | **IR-001 (local)** | Failed and successful sign-ins are stored and reviewable | Local | [ir001-local-terminal.png](../screenshots/ir001-local-terminal.png), [ir001-local-security-tab.png](../screenshots/ir001-local-security-tab.png) | [ir001-local-security-events.md](logs/ir001-local-security-events.md) | ✅ 4/4 attempts recorded |
-| **IR-001 (production)** | Rate limiter blocks repeated sign-ins on the live site, and the block is recorded | **Production** | [ir001-prod-rate-limited.png](../screenshots/ir001-prod-rate-limited.png) | [ir001-prod-security-events.md](logs/ir001-prod-security-events.md) | ✅ HTTP 429 shown |
+| **IR-001 (production)** | Rate limiter blocks repeated sign-ins on the live site, and the block is recorded | **Production** | [ir001-prod-rate-limited.png](../screenshots/ir001-prod-rate-limited.png) | [ir001-prod-security-events.md](logs/ir001-prod-security-events.md) (pending export) | ✅ HTTP 429 shown |
 
 ## How to read a log file
 

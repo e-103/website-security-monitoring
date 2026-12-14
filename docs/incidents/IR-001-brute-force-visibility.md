@@ -54,7 +54,7 @@ I reproduced the attack in a controlled way, then analyzed the logs to confirm w
 |---|---|---|---|
 | Failed and successful sign-ins are stored and shown in the Security tab | Local | ✅ 4 of 4 recorded | `screenshots/ir001-local-terminal.png`, `screenshots/ir001-local-security-tab.png`, `evidence/logs/ir001-local-security-events.md` |
 | Rate limiter blocks repeated sign-ins | Production | ✅ HTTP 429 shown | `screenshots/ir001-prod-rate-limited.png` |
-| The production block is stored in `security_events` | Production | Confirmed by the production log export | `evidence/logs/ir001-prod-security-events.md` |
+| The production block is stored in `security_events` | Production | ⏳ Pending: production log not exported yet | `evidence/logs/ir001-prod-security-events.md` |
 
 ## Lessons learned
 - Having a rate limit is not the same as knowing you are being attacked. Detection needs stored logs.
