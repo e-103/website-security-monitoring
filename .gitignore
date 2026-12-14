@@ -12,6 +12,9 @@ tools/log-watcher/logs/
 # Unredacted screenshots: only commit redacted copies in screenshots/
 screenshots/raw/
 
+# Wrangler CLI cache (created when exporting from Cloudflare)
+.wrangler/
+
 # OS / editor / dependencies
 .DS_Store
 node_modules/

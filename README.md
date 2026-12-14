@@ -12,8 +12,7 @@ controlled exercise I ran on my own site.
 - Built **security event logging** into the app and an owner-only **Security dashboard** for log review
 - Wrote a **log monitoring tool** (mini-SIEM) with detection rules for brute force, scanning,
   forged webhooks, and server errors
-- Backed up each test with a **screenshot and a labeled log export** ([evidence](evidence/README.md)).
-  The production log for IR-001 hasn't been exported yet
+- Backed up each test with a **screenshot and a labeled log export** ([evidence](evidence/README.md))
 
 This repo holds the **monitoring tools, security documentation, evidence, and incident reports**.
 The website's source code is in [e-103/business-website-creator](https://github.com/e-103/business-website-creator).
