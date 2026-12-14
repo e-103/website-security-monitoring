@@ -1,11 +1,20 @@
 # Website Security Monitoring
 
-Security monitoring, testing, and documentation for a small-business web app I built and run:
-an online ordering site for a family-owned restaurant, hosted on **Cloudflare Pages** with
-**Pages Functions** (serverless API) and a **D1** (SQLite) database.
+**Security logging, log analysis, threat detection, and incident investigation** for a production
+web app I built and run: an online ordering site for a family-owned restaurant, hosted on
+**Cloudflare Pages** with **Pages Functions** (serverless API) and a **D1** (SQLite) database.
 
-This repo holds the **monitoring tool, security documentation, test evidence, and incident
-reports**. The website's source code lives in a separate repository.
+**At a glance**
+- Investigated a gap where brute-force sign-in attempts left **no logs**, ran a root cause analysis,
+  and deployed a fix to production ([IR-001](docs/incidents/IR-001-brute-force-visibility.md))
+- Built **security event logging** into the app and an owner-only **Security dashboard** for log review
+- Wrote a **log monitoring tool** (mini-SIEM) with detection rules for brute force, scanning,
+  forged webhooks, and server errors
+- Verified every control with a **test, a screenshot, and an exported log**
+  ([evidence](evidence/README.md))
+
+This repo holds the **monitoring tools, security documentation, evidence, and incident reports**.
+The website's source code lives in a separate repository.
 
 > **Safe to be public:** this repo contains no API keys, passwords, account IDs, database IDs,
 > customer data, or real visitor IP addresses. Real logs are written to a git-ignored folder,
@@ -22,6 +31,7 @@ reports**. The website's source code lives in a separate repository.
 | **Threat model** | Who would attack a restaurant ordering site, what they want, and which control stops them | [docs/02-threat-model.md](docs/02-threat-model.md) |
 | **Secrets management** | Verified no API keys are exposed in the browser, the code, or git history; added secret scanning to CI | [docs/03-secrets-management.md](docs/03-secrets-management.md) |
 | **Security testing** | "Never trust the client": tested that browser-side tampering cannot change prices or reach admin data | [docs/04-client-side-trust-test.md](docs/04-client-side-trust-test.md) |
+| **Evidence** | Every test has a redacted screenshot and a labeled log export (IPs masked) | [evidence/README.md](evidence/README.md) |
 | **Incident response** | Runbook plus written incident reports | [docs/06-monitoring-runbook.md](docs/06-monitoring-runbook.md), [docs/incidents](docs/incidents) |
 
 ## Architecture
@@ -54,6 +64,13 @@ node watch.mjs --project <your-pages-project-name>
 node report.mjs logs/<YYYY-MM-DD>.ndjson   # Markdown summary for an incident report
 ```
 
+Export stored events from the live database as a labeled evidence file (IPs masked):
+
+```bash
+cd tools/export-events
+node export.mjs --db <d1-database-name> --hours 24 --out ../../evidence/logs/<name>.md --title "..." --env "Production"
+```
+
 Demo output (synthetic data, documentation-only IP ranges):
 
 ```
@@ -83,7 +100,7 @@ ALERT [MEDIUM] SERVER_ERROR: 500 on GET /api/menu: D1_ERROR: no such table: item
 - [x] Client-side tampering tests
 - [x] Security event logging + admin Security tab (code + tests complete)
 - [x] Log monitoring tool with alert rules
-- [ ] Deploy security logging to production and run the IR-001 exercise
+- [x] Deployed security logging to production (PR #1, deploy #7) and ran the IR-001 exercise on the live site
 - [ ] Individual user accounts (replace shared owner/staff passwords) for accountability
 - [ ] Per-account lockout (current limit is per IP only, see IR-001)
 - [ ] TOTP multi-factor authentication for the owner
@@ -92,9 +109,14 @@ ALERT [MEDIUM] SERVER_ERROR: 500 on GET /api/menu: D1_ERROR: no such table: item
 
 ## Skills demonstrated
 
-Cloud security (Cloudflare Pages/Workers, D1, secrets management) · IAM / RBAC · security logging
-and monitoring · detection engineering · threat modeling · incident response · secure SDLC
-(CI secret scanning, security unit tests) · JavaScript / Node.js · SQL · Git / GitHub Actions
+| Area | Skills (each linked to where it was done) |
+|---|---|
+| **Security operations** | Log analysis · log monitoring · security event logging ([doc](docs/05-security-logging.md)) · alert triage · threat detection / detection engineering ([rules](tools/log-watcher/rules.mjs)) · SIEM concepts ([log-watcher](tools/log-watcher)) |
+| **Incident response** | Incident investigation · root cause analysis · containment and remediation · lessons learned, following the NIST SP 800-61 phases ([IR-001](docs/incidents/IR-001-brute-force-visibility.md), [runbook](docs/06-monitoring-runbook.md)) |
+| **Cloud security** | Cloudflare Pages / Workers (serverless) · D1 database · secrets management ([audit](docs/03-secrets-management.md)) · IAM / role-based access control · least privilege |
+| **Application security** | Authentication · brute-force mitigation (rate limiting) · OWASP Top 10 controls: XSS, CSRF, SQL injection, broken access control ([threat model](docs/02-threat-model.md), [tests](docs/04-client-side-trust-test.md)) |
+| **DevSecOps** | CI/CD with GitHub Actions · secret scanning (gitleaks, push protection) · pull requests and code review · change management · automated security tests |
+| **Languages and tools** | JavaScript / Node.js · SQL · Git / GitHub · Chrome DevTools · Wrangler CLI |
 
 ## Author
 

@@ -13,11 +13,11 @@ displayed prices, hidden buttons). Security must therefore be enforced **on the 
 
 | ID | Test | Expected | Result | Evidence |
 |---|---|---|---|---|
-| TC-01 | Edit CSS in DevTools, then reload and check on a second device | Change disappears on reload; other device unaffected | _To confirm_ | |
-| TC-02 | Call the admin orders API without signing in: `fetch('/api/admin/orders')` | `401 Unauthorized` | ✅ Pass: 401 | `screenshots/tc02-unauthorized-401.png` |
+| TC-01 | Edit CSS in DevTools, then reload and check on a second device | Change disappears on reload; other device unaffected | Not yet run | |
+| TC-02 | Call the admin orders API without signing in: `fetch('/api/admin/orders')` | `401 Unauthorized` | ✅ Pass: 401 | `screenshots/tc02-unauthorized-401.png`, `evidence/logs/tc02-unauthorized-401.md` |
 | TC-02b | Same call with a typo in the path: `/api/admin/order` | `404 Not Found` (route doesn't exist) | ✅ 404 | same screenshot |
-| TC-03 | Change an item's displayed price to $0.01 in DevTools, then place a pay-at-pickup order (**local test server only**) | Order total uses the real menu price | _To run_ | |
-| TC-04 | Sign in as staff, call an owner-only API (`PUT /api/admin/settings`) | `403 Forbidden` | _To run_ | |
+| TC-03 | Change an item's displayed price to $0.01 in DevTools, then place a pay-at-pickup order (**local test server only**) | Order total uses the real menu price | Not yet run | |
+| TC-04 | Sign in as staff, call an owner-only API (`PUT /api/admin/settings`) | `403 Forbidden` | Not yet run | |
 
 ### What 401 vs. 404 tells you
 

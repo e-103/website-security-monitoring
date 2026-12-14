@@ -25,7 +25,7 @@ on the server. Finding a public key in page source is not a leak.
 | Source code | Same search across the repo (excluding dependencies) | ✅ Only placeholders in `.dev.vars.example` and test fixtures |
 | Git history | Searched every committed file name and every added line in history | ✅ `.dev.vars` never committed; no real keys in any commit |
 | API responses | Reviewed `providerStatus()` and public routes | ✅ Server reports only true/false for "is payment set up", never the key |
-| Live site | Chrome DevTools → Sources → search all files; Network tab responses | _Fill in after running: screenshot in `/screenshots`_ |
+| Live site | Chrome DevTools → Sources → search all files; Network tab responses | Not yet run |
 
 ## Controls
 

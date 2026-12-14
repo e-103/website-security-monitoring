@@ -1,0 +1,9 @@
+{
+  "name": "export-events",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Exports the website's security_events table to a recruiter-readable Markdown evidence file, with IP addresses masked.",
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "engines": { "node": ">=20" }
+}

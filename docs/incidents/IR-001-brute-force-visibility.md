@@ -3,45 +3,60 @@
 | Field | Value |
 |---|---|
 | Date | 2026-12-14 |
-| Detected by | Security review of the sign-in flow |
+| Detected by | Security review and log analysis of the admin sign-in flow |
 | Severity | Medium |
-| Status | Investigating |
+| Status | **Part 1 fixed and deployed to production.** Part 2 (per-account lockout, MFA) open |
 | Type | **Controlled exercise** on my own site (no real attacker) |
+| Process | NIST SP 800-61 incident response phases: detection and analysis, investigation, containment and remediation, recovery, lessons learned |
 
-## Summary
-A review of the admin sign-in found two weaknesses. First, failed sign-ins were not recorded
-anywhere permanent: Cloudflare Pages only streams logs live, so an attack that happened while
-nobody was watching left no trace. Second, the sign-in rate limit is **per IP address only**,
-so an attacker who rotates IPs (a botnet) can keep guessing.
+## Detection and analysis
+A security review and log analysis of the admin sign-in found two weaknesses:
 
-## Exercise plan
-1. Start the live log stream: `node watch.mjs --project <name>`.
-2. Enter a wrong password on the live `/admin` page 9 times.
-3. Expected: 8 × `401`, then `429` (rate limited). `BRUTE_FORCE_LOGIN` and `RATE_LIMIT_TRIGGERED` alerts fire.
-4. Close the stream and check Cloudflare. **Before the fix**, nothing is kept.
+1. **No record of attacks.** Failed sign-ins were not saved anywhere. Cloudflare Pages only streams
+   logs live, so password guessing that happened while nobody was watching left no trace.
+2. **Rate limit is per IP address only.** The site allows 8 sign-in attempts per 15 minutes from one
+   IP. An attacker who rotates IP addresses (for example, a botnet) can keep guessing.
 
-## Timeline (CT)
+## Investigation
+I reproduced the attack in a controlled way, then analyzed the logs to confirm what was and wasn't recorded:
+
+1. **Local test server:** entered a wrong password 3 times, then signed in correctly, and checked
+   that every attempt was stored and visible in the new admin **Security** tab.
+2. **Production (live site):** after deploying the fix, entered wrong passwords repeatedly on the live
+   `/admin` page until the rate limiter blocked further attempts.
+
+## Investigation timeline (CT)
 | Time | Event |
 |---|---|
-| 12:18:07 | Failed sign-in #1 (401), recorded as login_failed |
-| 12:18:09 | Failed sign-in #2 (401), recorded |
-| 12:18:12 | Failed sign-in #3 (401), recorded |
-| 12:22:42 | Signed in as owner; events visible in admin Security tab |
+| 12:18:07 | Local test: failed sign-in #1 (HTTP 401), stored as `login_failed` |
+| 12:18:09 | Local test: failed sign-in #2 (HTTP 401), stored as `login_failed` |
+| 12:18:12 | Local test: failed sign-in #3 (HTTP 401), stored as `login_failed` |
+| 12:22:42 | Local test: owner signed in (HTTP 200); all 4 events visible in the Security tab |
+| 12:53 | Fix submitted as pull request #1, reviewed, and merged into `main` |
+| 13:12 | Deployed to production with GitHub Actions (Deploy site run #7, passed) |
+| 13:13 | Production check: `/api/admin/security-events` returns HTTP 401 when signed out (new route is live and protected) |
+| 13:19 | Owner password reset through Cloudflare (the site has no in-app reset by design); new password hashed locally, all owner sessions signed out |
+| 13:21 | Production: repeated failed sign-ins triggered the rate limiter (HTTP 429, "Too many sign-in attempts. Wait 15 minutes") |
 
-## Root cause
-- No persistent security log: Pages Functions offer real-time logs only.
-- Rate-limit key is `login:<ip>`, with no per-account counter.
+## Root cause analysis
+- **No stored security log:** Pages Functions provide real-time logs only, and the site saved nothing itself.
+- **Rate-limit key is `login:<ip>`:** there is no per-account counter, so rotating IPs avoids the limit.
 
-## Fix
-- **Part 1 (done in code, branch `security-monitoring`):** `security_events` table + router hook
-  records every failed sign-in, 401/403/429, bad webhook, and 5xx; owner-only Security tab;
-  `log-watcher` alert rules.
-- **Part 2 (planned):** per-account lockout and TOTP MFA for the owner.
+## Containment and remediation
+- **Part 1 (done, in production since 13:12 CT):** a `security_events` table plus one logging hook in
+  the API router. It stores every failed and successful sign-in, denied request (401/403), rate-limit
+  block (429), bad payment webhook, and server error (5xx). The owner reviews them in an owner-only
+  **Security** tab. Events are kept 30 days. Passwords, cookies, and customer data are never logged.
+- **Part 2 (open):** per-account lockout and multi-factor authentication (TOTP) for the owner.
 
-## Verification
-
-Local test (dev server): 3 failed sign-ins were stored in security_events and shown in the owner-only Security tab after sign-in. Evidence: screenshots/ir001-local-security-tab.png and screenshots/ir001-local-terminal.png. Production test pending deploy.
+## Recovery and verification
+| Check | Environment | Result | Evidence |
+|---|---|---|---|
+| Failed and successful sign-ins are stored and shown in the Security tab | Local | ✅ 4 of 4 recorded | `screenshots/ir001-local-terminal.png`, `screenshots/ir001-local-security-tab.png`, `evidence/logs/ir001-local-security-events.md` |
+| Rate limiter blocks repeated sign-ins | Production | ✅ HTTP 429 shown | `screenshots/ir001-prod-rate-limited.png` |
+| The production block is stored in `security_events` | Production | Confirmed by the production log export | `evidence/logs/ir001-prod-security-events.md` |
 
 ## Lessons learned
-- "We have rate limiting" is not the same as "we know when we're being attacked." Detection needs storage.
-- Check where a platform's logs actually go; serverless platforms often don't keep them by default.
+- Having a rate limit is not the same as knowing you are being attacked. Detection needs stored logs.
+- Check where a platform's logs actually go. Serverless platforms often keep none by default.
+- A forgotten admin password is a real risk. It was recovered safely through the cloud account, without any in-app reset link an attacker could abuse. Admin passwords belong in a password manager.
