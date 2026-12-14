@@ -1,0 +1,894 @@
+Connected to deployment (synthetic demo data), waiting for logs...
+{
+  "outcome": "ok",
+  "scriptName": null,
+  "exceptions": [],
+  "logs": [],
+  "eventTimestamp": 1767268800000,
+  "event": {
+    "request": {
+      "url": "https://example-site.pages.dev/api/menu",
+      "method": "GET",
+      "headers": {
+        "cf-connecting-ip": "198.51.100.20",
+        "user-agent": "demo"
+      },
+      "cf": {
+        "country": "US"
+      }
+    },
+    "response": {
+      "status": 200
+    }
+  },
+  "id": 0
+}
+{
+  "outcome": "ok",
+  "scriptName": null,
+  "exceptions": [],
+  "logs": [
+    {
+      "message": [
+        "{\"security_event\": {\"type\": \"login_failed\", \"severity\": \"medium\", \"status\": 401, \"ip\": \"203.0.113.50\"}}"
+      ],
+      "level": "log",
+      "timestamp": 1767268810000
+    }
+  ],
+  "eventTimestamp": 1767268810000,
+  "event": {
+    "request": {
+      "url": "https://example-site.pages.dev/api/admin/login",
+      "method": "POST",
+      "headers": {
+        "cf-connecting-ip": "203.0.113.50",
+        "user-agent": "demo"
+      },
+      "cf": {
+        "country": "US"
+      }
+    },
+    "response": {
+      "status": 401
+    }
+  },
+  "id": 1
+}
+{
+  "outcome": "ok",
+  "scriptName": null,
+  "exceptions": [],
+  "logs": [
+    {
+      "message": [
+        "{\"security_event\": {\"type\": \"login_failed\", \"severity\": \"medium\", \"status\": 401, \"ip\": \"203.0.113.50\"}}"
+      ],
+      "level": "log",
+      "timestamp": 1767268815000
+    }
+  ],
+  "eventTimestamp": 1767268815000,
+  "event": {
+    "request": {
+      "url": "https://example-site.pages.dev/api/admin/login",
+      "method": "POST",
+      "headers": {
+        "cf-connecting-ip": "203.0.113.50",
+        "user-agent": "demo"
+      },
+      "cf": {
+        "country": "US"
+      }
+    },
+    "response": {
+      "status": 401
+    }
+  },
+  "id": 2
+}
+{
+  "outcome": "ok",
+  "scriptName": null,
+  "exceptions": [],
+  "logs": [
+    {
+      "message": [
+        "{\"security_event\": {\"type\": \"login_failed\", \"severity\": \"medium\", \"status\": 401, \"ip\": \"203.0.113.50\"}}"
+      ],
+      "level": "log",
+      "timestamp": 1767268820000
+    }
+  ],
+  "eventTimestamp": 1767268820000,
+  "event": {
+    "request": {
+      "url": "https://example-site.pages.dev/api/admin/login",
+      "method": "POST",
+      "headers": {
+        "cf-connecting-ip": "203.0.113.50",
+        "user-agent": "demo"
+      },
+      "cf": {
+        "country": "US"
+      }
+    },
+    "response": {
+      "status": 401
+    }
+  },
+  "id": 3
+}
+{
+  "outcome": "ok",
+  "scriptName": null,
+  "exceptions": [],
+  "logs": [
+    {
+      "message": [
+        "{\"security_event\": {\"type\": \"login_failed\", \"severity\": \"medium\", \"status\": 401, \"ip\": \"203.0.113.50\"}}"
+      ],
+      "level": "log",
+      "timestamp": 1767268825000
+    }
+  ],
+  "eventTimestamp": 1767268825000,
+  "event": {
+    "request": {
+      "url": "https://example-site.pages.dev/api/admin/login",
+      "method": "POST",
+      "headers": {
+        "cf-connecting-ip": "203.0.113.50",
+        "user-agent": "demo"
+      },
+      "cf": {
+        "country": "US"
+      }
+    },
+    "response": {
+      "status": 401
+    }
+  },
+  "id": 4
+}
+{
+  "outcome": "ok",
+  "scriptName": null,
+  "exceptions": [],
+  "logs": [
+    {
+      "message": [
+        "{\"security_event\": {\"type\": \"login_failed\", \"severity\": \"medium\", \"status\": 401, \"ip\": \"203.0.113.50\"}}"
+      ],
+      "level": "log",
+      "timestamp": 1767268830000
+    }
+  ],
+  "eventTimestamp": 1767268830000,
+  "event": {
+    "request": {
+      "url": "https://example-site.pages.dev/api/admin/login",
+      "method": "POST",
+      "headers": {
+        "cf-connecting-ip": "203.0.113.50",
+        "user-agent": "demo"
+      },
+      "cf": {
+        "country": "US"
+      }
+    },
+    "response": {
+      "status": 401
+    }
+  },
+  "id": 5
+}
+{
+  "outcome": "ok",
+  "scriptName": null,
+  "exceptions": [],
+  "logs": [
+    {
+      "message": [
+        "{\"security_event\": {\"type\": \"login_failed\", \"severity\": \"medium\", \"status\": 401, \"ip\": \"203.0.113.50\"}}"
+      ],
+      "level": "log",
+      "timestamp": 1767268835000
+    }
+  ],
+  "eventTimestamp": 1767268835000,
+  "event": {
+    "request": {
+      "url": "https://example-site.pages.dev/api/admin/login",
+      "method": "POST",
+      "headers": {
+        "cf-connecting-ip": "203.0.113.50",
+        "user-agent": "demo"
+      },
+      "cf": {
+        "country": "US"
+      }
+    },
+    "response": {
+      "status": 401
+    }
+  },
+  "id": 6
+}
+{
+  "outcome": "ok",
+  "scriptName": null,
+  "exceptions": [],
+  "logs": [
+    {
+      "message": [
+        "{\"security_event\": {\"type\": \"login_failed\", \"severity\": \"medium\", \"status\": 401, \"ip\": \"203.0.113.50\"}}"
+      ],
+      "level": "log",
+      "timestamp": 1767268840000
+    }
+  ],
+  "eventTimestamp": 1767268840000,
+  "event": {
+    "request": {
+      "url": "https://example-site.pages.dev/api/admin/login",
+      "method": "POST",
+      "headers": {
+        "cf-connecting-ip": "203.0.113.50",
+        "user-agent": "demo"
+      },
+      "cf": {
+        "country": "US"
+      }
+    },
+    "response": {
+      "status": 401
+    }
+  },
+  "id": 7
+}
+{
+  "outcome": "ok",
+  "scriptName": null,
+  "exceptions": [],
+  "logs": [
+    {
+      "message": [
+        "{\"security_event\": {\"type\": \"login_failed\", \"severity\": \"medium\", \"status\": 401, \"ip\": \"203.0.113.50\"}}"
+      ],
+      "level": "log",
+      "timestamp": 1767268845000
+    }
+  ],
+  "eventTimestamp": 1767268845000,
+  "event": {
+    "request": {
+      "url": "https://example-site.pages.dev/api/admin/login",
+      "method": "POST",
+      "headers": {
+        "cf-connecting-ip": "203.0.113.50",
+        "user-agent": "demo"
+      },
+      "cf": {
+        "country": "US"
+      }
+    },
+    "response": {
+      "status": 401
+    }
+  },
+  "id": 8
+}
+{
+  "outcome": "ok",
+  "scriptName": null,
+  "exceptions": [],
+  "logs": [
+    {
+      "message": [
+        "{\"security_event\": {\"type\": \"rate_limited\", \"severity\": \"high\", \"status\": 429, \"ip\": \"203.0.113.50\"}}"
+      ],
+      "level": "log",
+      "timestamp": 1767268860000
+    }
+  ],
+  "eventTimestamp": 1767268860000,
+  "event": {
+    "request": {
+      "url": "https://example-site.pages.dev/api/admin/login",
+      "method": "POST",
+      "headers": {
+        "cf-connecting-ip": "203.0.113.50",
+        "user-agent": "demo"
+      },
+      "cf": {
+        "country": "US"
+      }
+    },
+    "response": {
+      "status": 429
+    }
+  },
+  "id": 9
+}
+{
+  "outcome": "ok",
+  "scriptName": null,
+  "exceptions": [],
+  "logs": [
+    {
+      "message": [
+        "{\"security_event\": {\"type\": \"not_found\", \"severity\": \"info\", \"status\": 404, \"ip\": \"192.0.2.77\"}}"
+      ],
+      "level": "log",
+      "timestamp": 1767268920000
+    }
+  ],
+  "eventTimestamp": 1767268920000,
+  "event": {
+    "request": {
+      "url": "https://example-site.pages.dev/api/.env",
+      "method": "GET",
+      "headers": {
+        "cf-connecting-ip": "192.0.2.77",
+        "user-agent": "demo"
+      },
+      "cf": {
+        "country": "US"
+      }
+    },
+    "response": {
+      "status": 404
+    }
+  },
+  "id": 10
+}
+{
+  "outcome": "ok",
+  "scriptName": null,
+  "exceptions": [],
+  "logs": [
+    {
+      "message": [
+        "{\"security_event\": {\"type\": \"not_found\", \"severity\": \"info\", \"status\": 404, \"ip\": \"192.0.2.77\"}}"
+      ],
+      "level": "log",
+      "timestamp": 1767268921000
+    }
+  ],
+  "eventTimestamp": 1767268921000,
+  "event": {
+    "request": {
+      "url": "https://example-site.pages.dev/api/config.json",
+      "method": "GET",
+      "headers": {
+        "cf-connecting-ip": "192.0.2.77",
+        "user-agent": "demo"
+      },
+      "cf": {
+        "country": "US"
+      }
+    },
+    "response": {
+      "status": 404
+    }
+  },
+  "id": 11
+}
+{
+  "outcome": "ok",
+  "scriptName": null,
+  "exceptions": [],
+  "logs": [
+    {
+      "message": [
+        "{\"security_event\": {\"type\": \"not_found\", \"severity\": \"info\", \"status\": 404, \"ip\": \"192.0.2.77\"}}"
+      ],
+      "level": "log",
+      "timestamp": 1767268922000
+    }
+  ],
+  "eventTimestamp": 1767268922000,
+  "event": {
+    "request": {
+      "url": "https://example-site.pages.dev/api/wp-login.php",
+      "method": "GET",
+      "headers": {
+        "cf-connecting-ip": "192.0.2.77",
+        "user-agent": "demo"
+      },
+      "cf": {
+        "country": "US"
+      }
+    },
+    "response": {
+      "status": 404
+    }
+  },
+  "id": 12
+}
+{
+  "outcome": "ok",
+  "scriptName": null,
+  "exceptions": [],
+  "logs": [
+    {
+      "message": [
+        "{\"security_event\": {\"type\": \"not_found\", \"severity\": \"info\", \"status\": 404, \"ip\": \"192.0.2.77\"}}"
+      ],
+      "level": "log",
+      "timestamp": 1767268923000
+    }
+  ],
+  "eventTimestamp": 1767268923000,
+  "event": {
+    "request": {
+      "url": "https://example-site.pages.dev/api/.git/config",
+      "method": "GET",
+      "headers": {
+        "cf-connecting-ip": "192.0.2.77",
+        "user-agent": "demo"
+      },
+      "cf": {
+        "country": "US"
+      }
+    },
+    "response": {
+      "status": 404
+    }
+  },
+  "id": 13
+}
+{
+  "outcome": "ok",
+  "scriptName": null,
+  "exceptions": [],
+  "logs": [
+    {
+      "message": [
+        "{\"security_event\": {\"type\": \"not_found\", \"severity\": \"info\", \"status\": 404, \"ip\": \"192.0.2.77\"}}"
+      ],
+      "level": "log",
+      "timestamp": 1767268924000
+    }
+  ],
+  "eventTimestamp": 1767268924000,
+  "event": {
+    "request": {
+      "url": "https://example-site.pages.dev/api/admin.php",
+      "method": "GET",
+      "headers": {
+        "cf-connecting-ip": "192.0.2.77",
+        "user-agent": "demo"
+      },
+      "cf": {
+        "country": "US"
+      }
+    },
+    "response": {
+      "status": 404
+    }
+  },
+  "id": 14
+}
+{
+  "outcome": "ok",
+  "scriptName": null,
+  "exceptions": [],
+  "logs": [
+    {
+      "message": [
+        "{\"security_event\": {\"type\": \"not_found\", \"severity\": \"info\", \"status\": 404, \"ip\": \"192.0.2.77\"}}"
+      ],
+      "level": "log",
+      "timestamp": 1767268925000
+    }
+  ],
+  "eventTimestamp": 1767268925000,
+  "event": {
+    "request": {
+      "url": "https://example-site.pages.dev/api/backup.zip",
+      "method": "GET",
+      "headers": {
+        "cf-connecting-ip": "192.0.2.77",
+        "user-agent": "demo"
+      },
+      "cf": {
+        "country": "US"
+      }
+    },
+    "response": {
+      "status": 404
+    }
+  },
+  "id": 15
+}
+{
+  "outcome": "ok",
+  "scriptName": null,
+  "exceptions": [],
+  "logs": [
+    {
+      "message": [
+        "{\"security_event\": {\"type\": \"not_found\", \"severity\": \"info\", \"status\": 404, \"ip\": \"192.0.2.77\"}}"
+      ],
+      "level": "log",
+      "timestamp": 1767268926000
+    }
+  ],
+  "eventTimestamp": 1767268926000,
+  "event": {
+    "request": {
+      "url": "https://example-site.pages.dev/api/phpinfo.php",
+      "method": "GET",
+      "headers": {
+        "cf-connecting-ip": "192.0.2.77",
+        "user-agent": "demo"
+      },
+      "cf": {
+        "country": "US"
+      }
+    },
+    "response": {
+      "status": 404
+    }
+  },
+  "id": 16
+}
+{
+  "outcome": "ok",
+  "scriptName": null,
+  "exceptions": [],
+  "logs": [
+    {
+      "message": [
+        "{\"security_event\": {\"type\": \"not_found\", \"severity\": \"info\", \"status\": 404, \"ip\": \"192.0.2.77\"}}"
+      ],
+      "level": "log",
+      "timestamp": 1767268927000
+    }
+  ],
+  "eventTimestamp": 1767268927000,
+  "event": {
+    "request": {
+      "url": "https://example-site.pages.dev/api/db.sql",
+      "method": "GET",
+      "headers": {
+        "cf-connecting-ip": "192.0.2.77",
+        "user-agent": "demo"
+      },
+      "cf": {
+        "country": "US"
+      }
+    },
+    "response": {
+      "status": 404
+    }
+  },
+  "id": 17
+}
+{
+  "outcome": "ok",
+  "scriptName": null,
+  "exceptions": [],
+  "logs": [
+    {
+      "message": [
+        "{\"security_event\": {\"type\": \"not_found\", \"severity\": \"info\", \"status\": 404, \"ip\": \"192.0.2.77\"}}"
+      ],
+      "level": "log",
+      "timestamp": 1767268928000
+    }
+  ],
+  "eventTimestamp": 1767268928000,
+  "event": {
+    "request": {
+      "url": "https://example-site.pages.dev/api/.aws/credentials",
+      "method": "GET",
+      "headers": {
+        "cf-connecting-ip": "192.0.2.77",
+        "user-agent": "demo"
+      },
+      "cf": {
+        "country": "US"
+      }
+    },
+    "response": {
+      "status": 404
+    }
+  },
+  "id": 18
+}
+{
+  "outcome": "ok",
+  "scriptName": null,
+  "exceptions": [],
+  "logs": [
+    {
+      "message": [
+        "{\"security_event\": {\"type\": \"not_found\", \"severity\": \"info\", \"status\": 404, \"ip\": \"192.0.2.77\"}}"
+      ],
+      "level": "log",
+      "timestamp": 1767268929000
+    }
+  ],
+  "eventTimestamp": 1767268929000,
+  "event": {
+    "request": {
+      "url": "https://example-site.pages.dev/api/server-status",
+      "method": "GET",
+      "headers": {
+        "cf-connecting-ip": "192.0.2.77",
+        "user-agent": "demo"
+      },
+      "cf": {
+        "country": "US"
+      }
+    },
+    "response": {
+      "status": 404
+    }
+  },
+  "id": 19
+}
+{
+  "outcome": "ok",
+  "scriptName": null,
+  "exceptions": [],
+  "logs": [
+    {
+      "message": [
+        "{\"security_event\": {\"type\": \"not_found\", \"severity\": \"info\", \"status\": 404, \"ip\": \"192.0.2.77\"}}"
+      ],
+      "level": "log",
+      "timestamp": 1767268930000
+    }
+  ],
+  "eventTimestamp": 1767268930000,
+  "event": {
+    "request": {
+      "url": "https://example-site.pages.dev/api/debug",
+      "method": "GET",
+      "headers": {
+        "cf-connecting-ip": "192.0.2.77",
+        "user-agent": "demo"
+      },
+      "cf": {
+        "country": "US"
+      }
+    },
+    "response": {
+      "status": 404
+    }
+  },
+  "id": 20
+}
+{
+  "outcome": "ok",
+  "scriptName": null,
+  "exceptions": [],
+  "logs": [
+    {
+      "message": [
+        "{\"security_event\": {\"type\": \"not_found\", \"severity\": \"info\", \"status\": 404, \"ip\": \"192.0.2.77\"}}"
+      ],
+      "level": "log",
+      "timestamp": 1767268931000
+    }
+  ],
+  "eventTimestamp": 1767268931000,
+  "event": {
+    "request": {
+      "url": "https://example-site.pages.dev/api/test",
+      "method": "GET",
+      "headers": {
+        "cf-connecting-ip": "192.0.2.77",
+        "user-agent": "demo"
+      },
+      "cf": {
+        "country": "US"
+      }
+    },
+    "response": {
+      "status": 404
+    }
+  },
+  "id": 21
+}
+{
+  "outcome": "ok",
+  "scriptName": null,
+  "exceptions": [],
+  "logs": [
+    {
+      "message": [
+        "{\"security_event\": {\"type\": \"not_found\", \"severity\": \"info\", \"status\": 404, \"ip\": \"192.0.2.77\"}}"
+      ],
+      "level": "log",
+      "timestamp": 1767268932000
+    }
+  ],
+  "eventTimestamp": 1767268932000,
+  "event": {
+    "request": {
+      "url": "https://example-site.pages.dev/api/old",
+      "method": "GET",
+      "headers": {
+        "cf-connecting-ip": "192.0.2.77",
+        "user-agent": "demo"
+      },
+      "cf": {
+        "country": "US"
+      }
+    },
+    "response": {
+      "status": 404
+    }
+  },
+  "id": 22
+}
+{
+  "outcome": "ok",
+  "scriptName": null,
+  "exceptions": [],
+  "logs": [
+    {
+      "message": [
+        "{\"security_event\": {\"type\": \"not_found\", \"severity\": \"info\", \"status\": 404, \"ip\": \"192.0.2.77\"}}"
+      ],
+      "level": "log",
+      "timestamp": 1767268933000
+    }
+  ],
+  "eventTimestamp": 1767268933000,
+  "event": {
+    "request": {
+      "url": "https://example-site.pages.dev/api/api",
+      "method": "GET",
+      "headers": {
+        "cf-connecting-ip": "192.0.2.77",
+        "user-agent": "demo"
+      },
+      "cf": {
+        "country": "US"
+      }
+    },
+    "response": {
+      "status": 404
+    }
+  },
+  "id": 23
+}
+{
+  "outcome": "ok",
+  "scriptName": null,
+  "exceptions": [],
+  "logs": [
+    {
+      "message": [
+        "{\"security_event\": {\"type\": \"not_found\", \"severity\": \"info\", \"status\": 404, \"ip\": \"192.0.2.77\"}}"
+      ],
+      "level": "log",
+      "timestamp": 1767268934000
+    }
+  ],
+  "eventTimestamp": 1767268934000,
+  "event": {
+    "request": {
+      "url": "https://example-site.pages.dev/api/v1",
+      "method": "GET",
+      "headers": {
+        "cf-connecting-ip": "192.0.2.77",
+        "user-agent": "demo"
+      },
+      "cf": {
+        "country": "US"
+      }
+    },
+    "response": {
+      "status": 404
+    }
+  },
+  "id": 24
+}
+{
+  "outcome": "ok",
+  "scriptName": null,
+  "exceptions": [],
+  "logs": [
+    {
+      "message": [
+        "{\"security_event\": {\"type\": \"bad_webhook_signature\", \"severity\": \"high\", \"status\": 400, \"ip\": \"192.0.2.99\"}}"
+      ],
+      "level": "log",
+      "timestamp": 1767269000000
+    }
+  ],
+  "eventTimestamp": 1767269000000,
+  "event": {
+    "request": {
+      "url": "https://example-site.pages.dev/api/webhooks/stripe",
+      "method": "POST",
+      "headers": {
+        "cf-connecting-ip": "192.0.2.99",
+        "user-agent": "demo"
+      },
+      "cf": {
+        "country": "US"
+      }
+    },
+    "response": {
+      "status": 400
+    }
+  },
+  "id": 25
+}
+{
+  "outcome": "exception",
+  "scriptName": null,
+  "exceptions": [
+    {
+      "name": "Error",
+      "message": "D1_ERROR: no such table: items"
+    }
+  ],
+  "logs": [
+    {
+      "message": [
+        "{\"security_event\": {\"type\": \"server_error\", \"severity\": \"high\", \"status\": 500, \"ip\": \"198.51.100.20\"}}"
+      ],
+      "level": "log",
+      "timestamp": 1767269040000
+    }
+  ],
+  "eventTimestamp": 1767269040000,
+  "event": {
+    "request": {
+      "url": "https://example-site.pages.dev/api/menu",
+      "method": "GET",
+      "headers": {
+        "cf-connecting-ip": "198.51.100.20",
+        "user-agent": "demo"
+      },
+      "cf": {
+        "country": "US"
+      }
+    },
+    "response": {
+      "status": 500
+    }
+  },
+  "id": 26
+}
+{
+  "outcome": "ok",
+  "scriptName": null,
+  "exceptions": [],
+  "logs": [
+    {
+      "message": [
+        "{\"security_event\": {\"type\": \"login_success\", \"severity\": \"info\", \"status\": 200, \"ip\": \"198.51.100.20\"}}"
+      ],
+      "level": "log",
+      "timestamp": 1767269100000
+    }
+  ],
+  "eventTimestamp": 1767269100000,
+  "event": {
+    "request": {
+      "url": "https://example-site.pages.dev/api/admin/login",
+      "method": "POST",
+      "headers": {
+        "cf-connecting-ip": "198.51.100.20",
+        "user-agent": "demo"
+      },
+      "cf": {
+        "country": "US"
+      }
+    },
+    "response": {
+      "status": 200
+    }
+  },
+  "id": 27
+}

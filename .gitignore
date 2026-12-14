@@ -1,0 +1,18 @@
+# Real logs contain visitor IP addresses: never commit them
+tools/log-watcher/logs/
+*.ndjson
+
+# Secrets and local config
+.env
+.env.*
+.dev.vars
+*.pem
+*.key
+
+# Unredacted screenshots: only commit redacted copies in screenshots/
+screenshots/raw/
+
+# OS / editor / dependencies
+.DS_Store
+node_modules/
+.vscode/

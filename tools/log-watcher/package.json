@@ -1,0 +1,14 @@
+{
+  "name": "log-watcher",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Saves Cloudflare Pages live logs to local files and raises alerts for attack patterns.",
+  "scripts": {
+    "watch": "node watch.mjs",
+    "demo": "node watch.mjs --stdin < samples/sample-tail.json",
+    "report": "node report.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
