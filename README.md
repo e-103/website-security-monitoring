@@ -1,6 +1,6 @@
 # Website Security Monitoring
 
-**Security logging, log analysis, threat detection, and incident investigation** for a web app I
+**Security logging, log analysis, threat detection, incident investigation, and AWS cloud security** for a web app I
 built and deployed: an online ordering site for a family-owned restaurant, hosted on
 **Cloudflare Pages** with **Pages Functions** (serverless API) and a **D1** (SQLite) database.
 The site is live, but the restaurant isn't using it for real orders yet, so the incident below is a
@@ -12,12 +12,14 @@ controlled exercise I ran on my own site.
 - Built **security event logging** into the app and an owner-only **Security dashboard** for log review
 - Wrote a **log monitoring tool** (mini-SIEM) with detection rules for brute force, scanning,
   forged webhooks, and server errors
+- Archived security logs in **AWS S3** with **IAM least privilege**, **MFA**, and a zero-spend budget alert ([AWS log archive](docs/07-aws-log-archive.md))
+- Caught and contained a real **access key exposure** in my own evidence screenshot, and rotated the key ([IR-002](docs/incidents/IR-002-access-key-exposure.md))
 - Backed up each test with a **screenshot and a labeled log export** ([evidence](evidence/README.md))
 
 This repo holds the **monitoring tools, security documentation, evidence, and incident reports**.
 The website's source code is in [e-103/business-website-creator](https://github.com/e-103/business-website-creator).
 
-> **Safe to be public:** this repo contains no API keys, passwords, account IDs, database IDs,
+> **Safe to be public:** this repo contains no API keys, AWS access keys, passwords, account IDs, database IDs,
 > customer data, or real visitor IP addresses. Real logs are written to a git-ignored folder,
 > and a secret scanner runs on every push. See [SECURITY.md](SECURITY.md).
 
@@ -32,6 +34,7 @@ The website's source code is in [e-103/business-website-creator](https://github.
 | **Threat model** | Who would attack a restaurant ordering site, what they want, and which control stops them | [docs/02-threat-model.md](docs/02-threat-model.md) |
 | **Secrets management** | Verified no API keys are exposed in the browser, the code, or git history; added secret scanning to CI | [docs/03-secrets-management.md](docs/03-secrets-management.md) |
 | **Security testing** | "Never trust the client": tested that browser-side tampering cannot change prices or reach admin data | [docs/04-client-side-trust-test.md](docs/04-client-side-trust-test.md) |
+| **AWS log archive** | Exported security logs are stored in a private, versioned **S3** bucket. A dedicated **IAM** user can only upload (`s3:PutObject`), tested to be denied everything else; root and admin users use **MFA** | [docs/07-aws-log-archive.md](docs/07-aws-log-archive.md) |
 | **Evidence** | Every test has a redacted screenshot and a labeled log export (IPs masked) | [evidence/README.md](evidence/README.md) |
 | **Incident response** | Runbook plus written incident reports | [docs/06-monitoring-runbook.md](docs/06-monitoring-runbook.md), [docs/incidents](docs/incidents) |
 
@@ -49,6 +52,8 @@ flowchart LR
     T -->|wrangler tail| W[log-watcher<br/>on my laptop]
     W --> L[(Local log files<br/>git-ignored)]
     W --> AL[Alerts:<br/>brute force, scanning,<br/>forged webhooks, 5xx]
+    SE -->|export-events<br/>IPs masked| EX[Evidence files]
+    EX -->|AWS CLI<br/>upload-only IAM user| S3[(AWS S3 bucket<br/>private, versioned)]
 ```
 
 More detail: [docs/01-architecture.md](docs/01-architecture.md)
@@ -102,6 +107,8 @@ ALERT [MEDIUM] SERVER_ERROR: 500 on GET /api/menu: D1_ERROR: no such table: item
 - [x] Security event logging + admin Security tab (code + tests complete)
 - [x] Log monitoring tool with alert rules
 - [x] Deployed security logging to production (PR #1, deploy #7) and ran the IR-001 exercise on the live site
+- [x] Archived security logs in AWS S3 with a least-privilege IAM uploader ([doc](docs/07-aws-log-archive.md))
+- [ ] AWS CloudTrail + scheduled daily log upload to S3
 - [ ] Individual user accounts (replace shared owner/staff passwords) for accountability
 - [ ] Per-account lockout (current limit is per IP only, see IR-001)
 - [ ] TOTP multi-factor authentication for the owner
@@ -113,11 +120,11 @@ ALERT [MEDIUM] SERVER_ERROR: 500 on GET /api/menu: D1_ERROR: no such table: item
 | Area | Skills (each linked to where it was done) |
 |---|---|
 | **Security operations** | Log analysis · log monitoring · security event logging ([doc](docs/05-security-logging.md)) · alert triage · threat detection / detection engineering ([rules](tools/log-watcher/rules.mjs)) · SIEM concepts ([log-watcher](tools/log-watcher)) |
-| **Incident response** | Incident investigation · root cause analysis · containment and remediation · lessons learned, following the NIST SP 800-61 phases ([IR-001](docs/incidents/IR-001-brute-force-visibility.md), [runbook](docs/06-monitoring-runbook.md)) |
-| **Cloud security** | Cloudflare Pages / Workers (serverless) · D1 database · secrets management ([audit](docs/03-secrets-management.md)) · IAM / role-based access control · least privilege |
+| **Incident response** | Incident investigation · root cause analysis · containment and remediation · credential rotation · lessons learned, following the NIST SP 800-61 phases ([IR-001](docs/incidents/IR-001-brute-force-visibility.md), [IR-002](docs/incidents/IR-002-access-key-exposure.md), [runbook](docs/06-monitoring-runbook.md)) |
+| **Cloud security** | **AWS:** IAM users and policies · least privilege · MFA · root account protection · S3 (Block Public Access, versioning) · AWS CLI · cost controls (AWS Budgets) ([doc](docs/07-aws-log-archive.md)) · access key rotation ([IR-002](docs/incidents/IR-002-access-key-exposure.md)) · **Cloudflare:** Pages / Workers (serverless) · D1 database · secrets management ([audit](docs/03-secrets-management.md)) · role-based access control |
 | **Application security** | Authentication · brute-force mitigation (rate limiting) · OWASP Top 10 controls: XSS, CSRF, SQL injection, broken access control ([threat model](docs/02-threat-model.md), [tests](docs/04-client-side-trust-test.md)) |
 | **DevSecOps** | CI/CD with GitHub Actions · secret scanning (gitleaks, push protection) · pull requests and code review · change management · automated security tests |
-| **Languages and tools** | JavaScript / Node.js · SQL · Git / GitHub · Chrome DevTools · Wrangler CLI |
+| **Languages and tools** | JavaScript / Node.js · SQL · JSON (IAM policies) · Git / GitHub · Chrome DevTools · Wrangler CLI · AWS CLI |
 
 ## Author
 

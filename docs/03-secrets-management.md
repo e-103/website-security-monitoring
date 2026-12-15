@@ -9,6 +9,7 @@
 | `RESEND_API_KEY` | Order confirmation emails | Cloudflare encrypted secret | Code, browser, git |
 | `TURNSTILE_SECRET` | Bot check on checkout | Cloudflare encrypted secret | Code, browser, git |
 | `CLOUDFLARE_API_TOKEN` | Automatic deploys | GitHub Actions repository secret | Code, git |
+| AWS access key for `yumyum-log-uploader` | Uploading log exports to S3 ([doc](07-aws-log-archive.md)) | AWS CLI profile on my laptop (`~/.aws/credentials`) | Code, git, screenshots, chat. Rotated after [IR-002](incidents/IR-002-access-key-exposure.md) |
 | Local copies for testing | Development | `.dev.vars` (listed in `.gitignore`) | Git |
 
 ## Public vs. secret keys

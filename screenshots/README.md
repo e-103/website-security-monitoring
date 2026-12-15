@@ -61,3 +61,48 @@ Naming: `<test-or-incident-id>-<what-it-shows>.png`. Unedited originals go in `s
 | Taken on the production site after deploy #7 | The control works in production, not only locally. The same logging code verified locally stores this block as `rate_limited` (high severity); see the production log export |
 
 **Result:** ✅ Pass. Note: per-IP limits can be bypassed by rotating IPs; per-account lockout is a follow-up in IR-001.
+
+---
+
+## AWS: S3 bucket blocks all public access
+**File:** [`aws-s3-public-access-blocked.png`](aws-s3-public-access-blocked.png) · **Doc:** [07-aws-log-archive.md](../docs/07-aws-log-archive.md) · **Environment:** AWS (us-east-2) · **Date:** 2026-12-15, 15:07 CT
+
+| What it shows | What it proves |
+|---|---|
+| **Block *all* public access: On**, with all 4 individual settings checked | No ACL or bucket policy can make the security logs public, even by mistake |
+
+**Result:** ✅ Pass. Cropped below the console header so the AWS account ID is not shown.
+
+---
+
+## AWS: S3 bucket versioning is enabled
+**File:** [`aws-s3-versioning-enabled.png`](aws-s3-versioning-enabled.png) · **Doc:** [07-aws-log-archive.md](../docs/07-aws-log-archive.md) · **Environment:** AWS (us-east-2) · **Date:** 2026-12-15, 15:07 CT
+
+| What it shows | What it proves |
+|---|---|
+| **Bucket Versioning: Enabled** on `yumyum-security-logs-emiliano` | An overwritten or deleted log file can be recovered |
+
+**Result:** ✅ Pass
+
+---
+
+## AWS: Least-privilege IAM uploader
+**File:** [`aws-iam-least-privilege-test.png`](aws-iam-least-privilege-test.png) · **Doc:** [07-aws-log-archive.md](../docs/07-aws-log-archive.md) · **Environment:** AWS CLI on my laptop · **Date:** 2026-12-15, 15:24 CT
+
+| What it shows | What it proves |
+|---|---|
+| `aws s3 cp … --profile yumyum-uploader` → `upload: ./test-log.txt to s3://…` | The uploader user **can** add files to the bucket |
+| `aws s3 ls … --profile yumyum-uploader` → `AccessDenied … not authorized to perform: s3:ListBucket` | The same user **cannot** list (or read, or delete) anything. Least privilege is enforced by AWS, not by trust |
+
+**Result:** ✅ Pass. Cropped to the test output only and the account ID masked; the original capture exposed access keys and was deleted ([IR-002](../docs/incidents/IR-002-access-key-exposure.md)).
+
+---
+
+## AWS: Production security log archived in S3
+**File:** [`aws-s3-log-uploaded.png`](aws-s3-log-uploaded.png) · **Log:** [`ir001-prod-security-events.md`](../evidence/logs/ir001-prod-security-events.md) · **Environment:** AWS (us-east-2) · **Date:** 2026-12-15, 15:27 CT
+
+| What it shows | What it proves |
+|---|---|
+| `logs/ir001-prod-security-events.md`, 8.9 KB, uploaded 15:27:46 | The IR-001 production log export was archived in S3 by the upload-only IAM user |
+
+**Result:** ✅ Pass

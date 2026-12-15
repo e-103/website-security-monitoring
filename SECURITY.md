@@ -3,7 +3,7 @@
 ## What this repository contains
 
 Documentation, test evidence, and a monitoring tool. **It must never contain:** API keys or
-tokens, passwords, Cloudflare account or database IDs, customer data, or real visitor IP addresses.
+tokens, AWS access keys, passwords, Cloudflare or AWS account IDs, database IDs, customer data, or real visitor IP addresses.
 
 Safeguards:
 - `.gitignore` excludes log files, `.env`/`.dev.vars`, and unredacted screenshots
@@ -17,6 +17,9 @@ Safeguards:
 - [ ] Personal info (names, phone numbers, emails) blurred or replaced with test data
 - [ ] Real visitor IP addresses masked
 - [ ] No Cloudflare account ID, API token, or dashboard URLs containing account IDs
+- [ ] No AWS account ID (top-right account menu): crop below the console header
+- [ ] Terminal: no `aws configure` lines or other typed credentials. Press **Cmd+K** (not `clear`) before taking the screenshot ([IR-002](docs/incidents/IR-002-access-key-exposure.md))
+- [ ] Review the screenshot **before** sharing it anywhere, not just before committing
 
 ## Reporting a vulnerability
 
