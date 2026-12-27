@@ -3,8 +3,8 @@
 **Security logging, log analysis, threat detection, incident investigation, and AWS cloud security** for a web app I
 built and deployed: an online ordering site for a family-owned restaurant, hosted on
 **Cloudflare Pages** with **Pages Functions** (serverless API) and a **D1** (SQLite) database.
-The site is live, but the restaurant isn't using it for real orders yet, so the incident below is a
-controlled exercise I ran on my own site.
+The site is a student project, deployed privately behind a sign-in and never used for real orders, so the
+incident below is a controlled exercise I ran on my own site.
 
 **At a glance**
 - Investigated a gap where brute-force sign-in attempts left **no logs**, ran a root cause analysis,
@@ -17,7 +17,8 @@ controlled exercise I ran on my own site.
 - Backed up each test with a **screenshot and a labeled log export** ([evidence](evidence/README.md))
 
 This repo holds the **monitoring tools, security documentation, evidence, and incident reports**.
-The website's source code is in [e-103/business-website-creator](https://github.com/e-103/business-website-creator).
+The website's **security logging code** is in [app-logging](app-logging). The rest of the site's code is private; I'm
+happy to walk through it on a call.
 
 > **Safe to be public:** this repo contains no API keys, AWS access keys, passwords, account IDs, database IDs,
 > customer data, or real visitor IP addresses. Real logs are written to a git-ignored folder,
@@ -29,7 +30,7 @@ The website's source code is in [e-103/business-website-creator](https://github.
 
 | Area | What I built / did | Where |
 |---|---|---|
-| **Security event logging** | The site records sign-ins, failed sign-ins, denied requests (401/403), rate limiting (429), forged payment webhooks, and server errors to an append-only database table, and shows them to the owner in an admin **Security** tab | [docs/05-security-logging.md](docs/05-security-logging.md) |
+| **Security event logging** | The site records sign-ins, failed sign-ins, denied requests (401/403), rate limiting (429), forged payment webhooks, and server errors to an append-only database table, and shows them to the owner in an admin **Security** tab | [code](app-logging), [docs/05-security-logging.md](docs/05-security-logging.md) |
 | **Log monitoring (mini-SIEM)** | `log-watcher` streams Cloudflare's live logs, saves them locally (Pages does not keep logs), and raises alerts for brute-force logins, scanning, forged webhooks, and errors | [tools/log-watcher](tools/log-watcher) |
 | **Threat model** | Who would attack a restaurant ordering site, what they want, and which control stops them | [docs/02-threat-model.md](docs/02-threat-model.md) |
 | **Secrets management** | Verified no API keys are exposed in the browser, the code, or git history; added secret scanning to CI | [docs/03-secrets-management.md](docs/03-secrets-management.md) |

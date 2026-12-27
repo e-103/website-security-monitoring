@@ -53,9 +53,9 @@ CREATE TABLE security_events (
 
 ## Tests
 
-`tests/securitylog.test.js` in the website repo checks:
+[`app-logging/test`](../app-logging/test/securitylog.test.mjs) checks:
 
 - event classification
 - query-string and token stripping
 - that logging failures never throw
-- that a denied admin request is both refused (401) and recorded
+- that a denied admin request (401) is recorded

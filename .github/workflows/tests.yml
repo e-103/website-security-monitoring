@@ -27,3 +27,15 @@ jobs:
         with:
           node-version: 22
       - run: npm test
+
+  app-logging:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app-logging
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm test

@@ -36,4 +36,4 @@ customer data appear anywhere.
 - **Local and production event logs:** exported from the site's `security_events` table with
   [`tools/export-events`](../tools/export-events), which masks IPs automatically.
 - **Console log (TC-02):** transcribed from the browser console screenshot.
-- The website code that records these events: see [docs/05-security-logging.md](../docs/05-security-logging.md).
+- The website code that records these events: see [app-logging](../app-logging).
