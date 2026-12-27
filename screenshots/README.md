@@ -4,7 +4,8 @@ For the full index of tests, screenshots, and logs, see [evidence/README.md](../
 
 Redacted evidence for the test cases and incident reports. Every image here was checked against
 the [SECURITY.md](../SECURITY.md) checklist and cropped to the application only (no browser tabs,
-real IP addresses, passwords, tokens, or personal details).
+real IP addresses, passwords, tokens, or personal details). Gray boxes cover the business name
+and logo.
 
 Naming: `<test-or-incident-id>-<what-it-shows>.png`. Unedited originals go in `screenshots/raw/`
 (git-ignored); only redacted copies are committed here.
@@ -42,7 +43,7 @@ Naming: `<test-or-incident-id>-<what-it-shows>.png`. Unedited originals go in `s
 
 | What it shows | What it proves |
 |---|---|
-| Header shows **YUM-YUM Owner** with the new **Security** tab | The tab is available to the owner role (staff accounts don't get it) |
+| Header shows the **Owner** role with the new **Security** tab | The tab is available to the owner role (staff accounts don't get it) |
 | Summary: `medium · login_failed · 3` and `info · login_success · 1` | Events were **stored** in the `security_events` table, not just printed, so they survive after nobody is watching. This closes the IR-001 gap |
 | Most denied IP addresses: `::1: 3 denied/failed requests` | Per-IP aggregation works (`::1` is IPv6 "this computer" in local testing) |
 | Recent events: 3 × `login_failed` 401 at 12:18:07 / 12:18:09 / 12:18:12, then `login_success (owner)` 200 at 12:22:42 | Full timeline is reconstructable from stored data, including which role signed in |
