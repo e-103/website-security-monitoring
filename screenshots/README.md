@@ -4,8 +4,10 @@ For the full index of tests, screenshots, and logs, see [evidence/README.md](../
 
 Redacted evidence for the test cases and incident reports. Every image here was checked against
 the [SECURITY.md](../SECURITY.md) checklist and cropped to the application only (no browser tabs,
-real IP addresses, passwords, tokens, or personal details). Gray boxes cover the business name
-and logo.
+real IP addresses, passwords, tokens, or personal details).
+
+> **Privacy note:** gray boxes cover the business name and logo for privacy purposes. Nothing else in
+> those screenshots was changed.
 
 Naming: `<test-or-incident-id>-<what-it-shows>.png`. Unedited originals go in `screenshots/raw/`
 (git-ignored); only redacted copies are committed here.
@@ -39,7 +41,7 @@ Naming: `<test-or-incident-id>-<what-it-shows>.png`. Unedited originals go in `s
 ---
 
 ## IR-001: Owner can review events in the Security tab (local)
-**File:** [`ir001-local-security-tab.png`](ir001-local-security-tab.png) · **Log:** [`ir001-local-security-events.md`](../evidence/logs/ir001-local-security-events.md) · **Environment:** local dev server · **Date:** 2026-12-14, 12:23 CT
+**File:** [`ir001-local-security-tab.png`](ir001-local-security-tab.png) · **Log:** [`ir001-local-security-events.md`](../evidence/logs/ir001-local-security-events.md) · **Environment:** local dev server · **Date:** 2026-12-14, 12:23 CT · **Redacted:** business branding covered for privacy
 
 | What it shows | What it proves |
 |---|---|
@@ -53,7 +55,7 @@ Naming: `<test-or-incident-id>-<what-it-shows>.png`. Unedited originals go in `s
 ---
 
 ## IR-001: Rate limiter blocks repeated sign-ins (production)
-**File:** [`ir001-prod-rate-limited.png`](ir001-prod-rate-limited.png) · **Log:** [`ir001-prod-security-events.md`](../evidence/logs/ir001-prod-security-events.md) · **Environment:** **live site** (`/admin`) · **Date:** 2026-12-14, 13:21 CT
+**File:** [`ir001-prod-rate-limited.png`](ir001-prod-rate-limited.png) · **Log:** [`ir001-prod-security-events.md`](../evidence/logs/ir001-prod-security-events.md) · **Environment:** **live site** (`/admin`) · **Date:** 2026-12-14, 13:21 CT · **Redacted:** business branding covered for privacy
 
 | What it shows | What it proves |
 |---|---|
